@@ -64,9 +64,16 @@ con.commit()
 '''
 
 # Criando tabela Usuario
+'''
+cursor.execute('''
+#    CREATE TABLE Usuario
+#    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+#    nome TEXT)
+''')
+
+'''
 
 cursor.execute('''
-    CREATE TABLE Usuario
-    (id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome TEXT)
-    ''')
+    ALTER TABLE Usuario
+    ADD COLUMN idade INTEGER;
+''')
