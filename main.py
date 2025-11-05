@@ -40,13 +40,23 @@ con.commit()
 '''
 
 # Listando em em ordem decrescente por ano
-
+'''
 cursor.execute('''
-    SELECT * FROM Livros
-    ORDER BY ano DESC;
-    ''')
+    #SELECT * FROM Livros
+    #ORDER BY ano DESC;
+''')
 
 dados = cursor.fetchall()
 
 for linha in dados:
     print(linha)
+
+'''
+# Deleta livros com ano anterior a 1940
+
+cursor.execute('''
+    DELETE FROM Livros
+    WHERE ano < 1940;
+    ''')
+
+con.commit()
