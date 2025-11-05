@@ -53,10 +53,20 @@ for linha in dados:
 
 '''
 # Deleta livros com ano anterior a 1940
-
+'''
 cursor.execute('''
-    DELETE FROM Livros
-    WHERE ano < 1940;
-    ''')
+    #DELETE FROM Livros
+    #WHERE ano < 1940;
+''')
 
 con.commit()
+
+'''
+
+# Criando tabela Usuario
+
+cursor.execute('''
+    CREATE TABLE Usuario
+    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT)
+    ''')
