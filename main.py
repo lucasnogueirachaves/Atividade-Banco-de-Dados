@@ -82,7 +82,7 @@ cursor.execute('''
 
 '''
 # Adicionando 5 novos usuários usando executemany()
-
+'''
 usuarios = [
     (0, 'Lucas', 19),
     (1, 'Maria', 20),
@@ -92,7 +92,15 @@ usuarios = [
 ]
 
 cursor.executemany('''
-    INSERT INTO Usuario VALUES (?, ?, ?)
-    ''', usuarios)
+#    INSERT INTO Usuario VALUES (?, ?, ?)
+''', usuarios)
+
+con.commit()
+
+'''
+
+# Deletando tabela Usuario
+
+cursor.execute("DROP TABLE IF EXISTS Usuario")
 
 con.commit()
