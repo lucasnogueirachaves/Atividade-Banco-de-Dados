@@ -73,7 +73,26 @@ cursor.execute('''
 
 '''
 
+# Adicionando coluna idade
+'''
 cursor.execute('''
-    ALTER TABLE Usuario
-    ADD COLUMN idade INTEGER;
+#    ALTER TABLE Usuario
+#    ADD COLUMN idade INTEGER;
 ''')
+
+'''
+# Adicionando 5 novos usuários usando executemany()
+
+usuarios = [
+    (0, 'Lucas', 19),
+    (1, 'Maria', 20),
+    (2, 'Lucia', 51),
+    (3, 'Carlos', 60),
+    (4, 'Manoel', 21)
+]
+
+cursor.executemany('''
+    INSERT INTO Usuario VALUES (?, ?, ?)
+    ''', usuarios)
+
+con.commit()
