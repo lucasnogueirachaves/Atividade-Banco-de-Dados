@@ -32,7 +32,21 @@ for linha in dados:
 
 '''
 # Alterando a disponibilidade
-
+'''
 cursor.execute("UPDATE Livros SET disponivel = ? WHERE id = ?", (1, 1))
 
 con.commit()
+
+'''
+
+# Listando em em ordem decrescente por ano
+
+cursor.execute('''
+    SELECT * FROM Livros
+    ORDER BY ano DESC;
+    ''')
+
+dados = cursor.fetchall()
+
+for linha in dados:
+    print(linha)
