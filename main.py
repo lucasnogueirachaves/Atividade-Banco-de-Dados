@@ -23,9 +23,16 @@ con.commit()
 '''
 
 # Consultando livros disponíveis
-
+'''
 cursor.execute("SELECT * FROM Livros WHERE disponivel = 1")
 dados = cursor.fetchall()
 
 for linha in dados:
     print(linha)
+
+'''
+# Alterando a disponibilidade
+
+cursor.execute("UPDATE Livros SET disponivel = ? WHERE id = ?", (1, 1))
+
+con.commit()
