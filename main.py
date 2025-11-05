@@ -4,5 +4,18 @@ con = sqlite3.connect("banco.db") # Cria a conexão com o banco de dados. Se o b
 
 cursor = con.cursor() # Cria o objeto cursor, que executa os comandos SQL
 
+# Criando tabela Livros
+'''
 cursor.execute("CREATE TABLE Livros (id INTEGER PRIMARY KEY AUTOINCREMENT, titulo TEXT NOT NULL UNIQUE, " \
-"autor TEXT, ano INTEGER, genero TEXT, disponivel INTEGER)") # Criando tabela Livros
+"autor TEXT, ano INTEGER, genero TEXT, disponivel INTEGER)") 
+
+'''
+# Inserindo 5 livros
+
+cursor.execute("INSERT INTO Livros VALUES (0, '1984', 'George Orwell', 1949, 'Distopia', 1)," \
+    "(1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance psicológico', 0)," \
+    "(2, 'O Senhor dos Anéis: A Sociedade do Anel', 'J. R. R. Tolkien', 1954, 'Fantasia épica', 1)," \
+    "(3, 'Orgulho e Preconceito', 'Jane Austen', 1813, 'romance', 0)," \
+    "(4, 'O Código Da Vinci', 'Dan Brown', 2003, 'Suspense', 1)")
+
+con.commit()
