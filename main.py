@@ -11,7 +11,7 @@ cursor.execute("CREATE TABLE Livros (id INTEGER PRIMARY KEY AUTOINCREMENT, titul
 
 '''
 # Inserindo 5 livros
-
+'''
 cursor.execute("INSERT INTO Livros VALUES (0, '1984', 'George Orwell', 1949, 'Distopia', 1)," \
     "(1, 'Dom Casmurro', 'Machado de Assis', 1899, 'Romance psicológico', 0)," \
     "(2, 'O Senhor dos Anéis: A Sociedade do Anel', 'J. R. R. Tolkien', 1954, 'Fantasia épica', 1)," \
@@ -19,3 +19,13 @@ cursor.execute("INSERT INTO Livros VALUES (0, '1984', 'George Orwell', 1949, 'Di
     "(4, 'O Código Da Vinci', 'Dan Brown', 2003, 'Suspense', 1)")
 
 con.commit()
+
+'''
+
+# Consultando livros disponíveis
+
+cursor.execute("SELECT * FROM Livros WHERE disponivel = 1")
+dados = cursor.fetchall()
+
+for linha in dados:
+    print(linha)
